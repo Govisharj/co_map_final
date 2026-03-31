@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CAT API Test</title>
+</head>
+<body>
+    <h1>CAT API Test</h1>
+    <button onclick="testAPI()">Test CAT API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                // Test the cat-test route first
+                console.log('Testing cat-test route...');
+                const testResponse = await fetch('http://localhost:5000/api/cat-test');
+                const testData = await testResponse.json();
+                console.log('Cat-test response:', testData);
+                
+                // Test the staff-subjects route
+                console.log('Testing staff-subjects route...');
+                const subjectResponse = await fetch('http://localhost:5000/api/staff-subjects/69af07ac5f5ac0bd1ada5870');
+                const subjectData = await subjectResponse.json();
+                console.log('Staff-subjects response:', subjectData);
+                
+                // Test the cat-co-mapping route
+                console.log('Testing cat-co-mapping route...');
+                const mappingResponse = await fetch('http://localhost:5000/api/cat-co-mapping/69af07ac5f5ac0bd1ada5870?catNumber=1');
+                const mappingData = await mappingResponse.json();
+                console.log('Cat-co-mapping response:', mappingData);
+                
+                resultDiv.innerHTML = '<pre>' + JSON.stringify({
+                    catTest: testData,
+                    staffSubject: subjectData,
+                    catMapping: mappingData
+                }, null, 2) + '</pre>';
+                
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

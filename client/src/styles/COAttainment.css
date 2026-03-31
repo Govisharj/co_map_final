@@ -1,0 +1,265 @@
+.co-attainment-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.co-attainment-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.co-attainment-inner.loading,
+.co-attainment-inner.error {
+  padding: 3rem;
+  text-align: center;
+}
+
+.co-attainment-inner.error {
+  color: #b00020;
+}
+
+.co-attainment-header {
+  margin-bottom: 1.25rem;
+}
+
+.co-attainment-header h1 {
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.sub-meta {
+  color: #444;
+  margin: 0 0 1rem;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #3f51b5;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+}
+
+.formula-box {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #333;
+  margin-bottom: 0.75rem;
+}
+
+.mapping-flags {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.co-attainment-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+.co-attainment-table th,
+.co-attainment-table td {
+  border: 1px solid #e8e8e8;
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.co-attainment-table th {
+  background: #eef1f8;
+  font-weight: 600;
+}
+
+.co-attainment-table .co-sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: #f8f9fc;
+}
+
+.net-head {
+  background: #e8f4ea !important;
+}
+
+.pct-cell {
+  font-variant-numeric: tabular-nums;
+}
+
+.pct-cell.net-cell {
+  background: #f4fff6;
+  font-weight: 500;
+}
+
+.pct-cell.muted {
+  color: #aaa;
+}
+
+.avg-row td {
+  background: #fafafa;
+  border-top: 2px solid #ccc;
+}
+
+.template-hint {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 1rem;
+}
+
+/* CO Balance styles */
+.no-data-msg {
+  background: #fff;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  padding: 3rem;
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.combined-row td {
+  background: #e8f4ea !important;
+  border-top: 2px solid #2e7d32 !important;
+  font-size: 1rem;
+}
+
+.section-cell {
+  font-weight: 600;
+  color: #3f51b5;
+}
+
+.date-cell {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.balance-actions {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.check-attainment-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.check-attainment-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+}
+
+.attainment-levels-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-top: 1rem;
+}
+
+.attainment-levels-section h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #333;
+}
+
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.level-card {
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.level-card:hover {
+  transform: translateY(-5px);
+}
+
+.level-card-header {
+  background: #f8f9fa;
+  padding: 0.75rem;
+  font-weight: 600;
+  border-bottom: 1px solid #eee;
+}
+
+.level-card-body {
+  padding: 1.25rem;
+}
+
+.level-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #333;
+}
+
+.level-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.level-badge.level-3 { background: #2e7d32; color: white; }
+.level-badge.level-2 { background: #4caf50; color: white; }
+.level-badge.level-1 { background: #8bc34a; color: white; }
+.level-badge.level-0 { background: #f44336; color: white; }
+
+.level-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.level-3 { background: #2e7d32; }
+.dot.level-2 { background: #4caf50; }
+.dot.level-1 { background: #8bc34a; }
+.dot.level-0 { background: #f44336; }
+
