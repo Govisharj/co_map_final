@@ -174,24 +174,34 @@
 
 .students-table-container {
   overflow-x: auto;
+  overflow-y: visible;
   margin-top: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  scroll-behavior: smooth;
 }
 
 .students-table {
   width: 100%;
+  min-width: 1400px;
   border-collapse: collapse;
   background: white;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  table-layout: fixed;
 }
 
 .students-table th,
 .students-table td {
-  padding: 12px 8px;
-  text-align: left;
+  padding: 8px 12px;
+  text-align: center;
+  border-right: 1px solid #eee;
   border-bottom: 1px solid #eee;
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .students-table th {
@@ -200,7 +210,86 @@
   font-weight: 600;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 1;
+}
+
+/* Fixed column widths */
+.students-table th:nth-child(1),
+.students-table td:nth-child(1) {
+  width: 60px;
+  font-weight: 600;
+}
+
+.students-table th:nth-child(2),
+.students-table td:nth-child(2) {
+  width: 120px;
+  font-weight: 600;
+}
+
+.students-table th:nth-child(3),
+.students-table td:nth-child(3) {
+  width: 180px;
+  text-align: left;
+  font-weight: 500;
+}
+
+/* Question columns - equal width */
+.students-table th:nth-child(n+4):nth-child(-n+23) {
+  width: 50px;
+}
+
+.students-table td:nth-child(n+4):nth-child(-n+23) {
+  width: 50px;
+}
+
+/* Total column */
+.students-table th:nth-child(24) {
+  width: 80px;
+  background: #5a67d8;
+  font-weight: 700;
+}
+
+.students-table td:nth-child(24) {
+  width: 80px;
+  font-weight: 700;
+  background: #f8f9fa;
+}
+
+/* Status column */
+.students-table th:nth-child(25),
+.students-table td:nth-child(25) {
+  width: 100px;
+}
+
+.students-table tbody tr:hover {
+  background: #f8f9ff;
+}
+
+.students-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.students-table tbody tr:nth-child(even):hover {
+  background: #f0f2ff;
+}
+
+/* Force scroll to start from left */
+.students-table-container::-webkit-scrollbar {
+  height: 12px;
+}
+
+.students-table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.students-table-container::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 6px;
+}
+
+.students-table-container::-webkit-scrollbar-thumb:hover {
+  background: #5a67d8;
 }
 
 .students-table tbody tr:hover {

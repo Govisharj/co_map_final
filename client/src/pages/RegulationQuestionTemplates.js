@@ -345,12 +345,46 @@ function RegulationQuestionTemplates() {
           maxMarks = questions[0].maxMark || 0;
           startingNumber = questions[0].number || 1;
           
-          // Check if it's either/or by looking for consecutive pairs
-          const hasEitherOr = questions.some(q => 
-            q.type === 'either_or_a' || q.type === 'either_or_b'
+          // Improved either/or detection logic
+          // Method 1: Check for explicit either_or types
+          const hasEitherOrTypes = questions.some(q => 
+            q.type === 'either_or_a' || q.type === 'either_or_b' || q.type === 'either_or'
           );
           
-          if (hasEitherOr) {
+          // Method 2: Check for consecutive question number pairs (Q11/Q12, Q13/Q14, etc.)
+          const hasConsecutivePairs = questions.length > 1 && questions.length % 2 === 0;
+          let isConsecutivePairs = false;
+          
+          if (hasConsecutivePairs) {
+            // Sort questions by number to check for pairs
+            const sortedQuestions = [...questions].sort((a, b) => a.number - b.number);
+            isConsecutivePairs = true;
+            
+            for (let i = 0; i < sortedQuestions.length; i += 2) {
+              if (i + 1 < sortedQuestions.length) {
+                const current = sortedQuestions[i].number;
+                const next = sortedQuestions[i + 1].number;
+                // Check if they are consecutive (e.g., 11 and 12, 13 and 14)
+                if (next !== current + 1) {
+                  isConsecutivePairs = false;
+                  break;
+                }
+              }
+            }
+          }
+          
+          // Method 3: Check if the part was originally created as either_or from the part metadata
+          const partHasEitherOrType = part.questionType === 'either_or';
+          
+          console.log(`🔍 Either/or detection for ${part.label}:`, {
+            hasEitherOrTypes,
+            hasConsecutivePairs,
+            isConsecutivePairs,
+            partHasEitherOrType,
+            questionsLength: questions.length
+          });
+          
+          if (hasEitherOrTypes || isConsecutivePairs || partHasEitherOrType) {
             questionType = 'either_or';
             // Count pairs (each pair = 2 questions)
             numQuestions = Math.floor(questions.length / 2);

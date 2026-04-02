@@ -340,11 +340,11 @@ function MySubjects() {
 
                   {(subject.subjectType === "Theory" || subject.subjectType === "TCP") && (
                     <>
-                      <button onClick={() => navigate(`/upload-cat/${subject._id}`)} className="action-btn-secondary">
-                        📝 CAT Marks
-                      </button>
                       <button onClick={() => navigate(`/cat-co-mapping/${subject._id}`)} className="action-btn-secondary">
-                        📊 CAT CO Map
+                        🎯 CAT CO Map
+                      </button>
+                      <button onClick={() => navigate(`/upload-cat/${subject._id}`)} className="action-btn-secondary">
+                        📊 CAT Marks
                       </button>
                       <button onClick={() => navigate(`/sat-co-mapping/${subject._id}`)} className="action-btn-secondary">
                         🎯 SAT CO Map

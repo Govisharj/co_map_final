@@ -6,7 +6,8 @@ const {
 const questionItemSchema = new mongoose.Schema(
   {
     number: { type: Number, required: true },
-    maxMark: { type: Number, required: true }
+    maxMark: { type: Number, required: true },
+    type: { type: String, enum: ["direct", "either_or_a", "either_or_b"], default: "direct" }
   },
   { _id: false }
 );
@@ -14,6 +15,7 @@ const questionItemSchema = new mongoose.Schema(
 const partSchema = new mongoose.Schema(
   {
     label: { type: String, required: true },
+    questionType: { type: String, enum: ["direct", "either_or"], default: "direct" },
     questions: { type: [questionItemSchema], default: [] }
   },
   { _id: false }

@@ -213,6 +213,7 @@ router.post("/regulation-question-templates/upload", verifyToken, upload.single(
 
       parts.push({
         label: partName,
+        questionType: cleanType.includes('either') || cleanType.includes('or') ? 'either_or' : 'direct',
         questions: questions
       });
     }

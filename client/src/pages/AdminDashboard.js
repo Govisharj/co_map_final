@@ -12,11 +12,6 @@ function AdminDashboard() {
   const [subjects, setSubjects] = useState([]);
   const [regulations, setRegulations] = useState([]);
   const [staffEnrollments, setStaffEnrollments] = useState({}); // Map of baseSubjectId -> staff names
-  const [stats, setStats] = useState({
-    totalSubjects: 0,
-    totalStaff: 0,
-    totalStudents: 0
-  });
 
   useEffect(() => {
     if (user?.role !== "admin") {
@@ -67,13 +62,6 @@ function AdminDashboard() {
 
       console.log("📋 Enrollment map:", enrollmentMap);
       setStaffEnrollments(enrollmentMap);
-
-      // Update stats
-      setStats({
-        totalSubjects: subjectsRes.data.length,
-        totalStaff: new Set(staffRes.data.map(s => s.staffId)).size,
-        totalStudents: 0 // TODO: Add API
-      });
     } catch (error) {
       console.error("Error fetching data:", error);
     }
@@ -88,30 +76,7 @@ function AdminDashboard() {
           <p>Welcome, {user?.name} (HOD)</p>
         </div>
 
-        {/* Stats Cards */}
-        <div className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-icon">📚</div>
-            <div className="stat-info">
-              <h3>{stats.totalSubjects}</h3>
-              <p>Total Subjects</p>
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon">👨‍🏫</div>
-            <div className="stat-info">
-              <h3>{stats.totalStaff}</h3>
-              <p>Staff Members</p>
-            </div>
-          </div>
-          <div className="stat-card">
-            <div className="stat-icon">👥</div>
-            <div className="stat-info">
-              <h3>{stats.totalStudents}</h3>
-              <p>Total Students</p>
-            </div>
-          </div>
-        </div>
+
 
         {/* Quick Actions */}
         <div className="quick-actions">

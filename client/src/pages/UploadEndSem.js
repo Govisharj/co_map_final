@@ -113,11 +113,36 @@ function UploadEndSem() {
   };
 
   const getMarksArray = (student) => {
-    return [
-      ...student.partA,
-      ...student.partB,
-      ...student.partC.flatMap(q => [q.a, q.b])
+    // EndSem structure: Q1-Q5 (partA), Q6-Q10 (partB), Q11-Q20 (partC as individual questions)
+    const partCMarks = [];
+    
+    // For Part C, we expect individual questions Q11-Q20, not pairs
+    // If the data structure has pairs, we need to flatten them
+    if (student.partC && Array.isArray(student.partC)) {
+      student.partC.forEach(q => {
+        if (typeof q === 'object' && q.hasOwnProperty('a') && q.hasOwnProperty('b')) {
+          // If it's in pair format {a: mark1, b: mark2}, add both
+          partCMarks.push(q.a, q.b);
+        } else {
+          // If it's individual marks, add as is
+          partCMarks.push(q);
+        }
+      });
+    }
+    
+    const allMarks = [
+      ...(student.partA || []),
+      ...(student.partB || []),
+      ...partCMarks
     ];
+    
+    // Ensure we always have exactly 20 marks (pad with 0 if needed)
+    while (allMarks.length < 20) {
+      allMarks.push(0);
+    }
+    
+    // Return only first 20 marks
+    return allMarks.slice(0, 20);
   };
 
   return (
@@ -144,28 +169,24 @@ function UploadEndSem() {
             </div>
           )}
 
-          <div className="upload-area">
-            <label htmlFor="file-upload" className="upload-label">
-
-              <div className="upload-icon">📁</div>
-
-              <div className="upload-text">
-                {file ? file.name : "Click to select Excel file"}
-              </div>
-
-              <div className="upload-hint">
-                Supported formats: .xlsx, .xls, .csv
-              </div>
-
-            </label>
-
-            <input
-              id="file-upload"
-              type="file"
-              accept=".xlsx,.xls,.csv"
-              onChange={handleFileChange}
-            />
-
+          <div style={{ display: 'flex', gap: '15px', marginBottom: '20px' }}>
+            <div className="upload-area" style={{ flex: 1 }}>
+              <label htmlFor="file-upload" className="upload-label">
+                <div className="upload-icon">📁</div>
+                <div className="upload-text">
+                  {file ? file.name : "Click to select Excel file"}
+                </div>
+                <div className="upload-hint">
+                  EndSem marks file (.xlsx, .xls, .csv)
+                </div>
+              </label>
+              <input
+                id="file-upload"
+                type="file"
+                accept=".xlsx,.xls,.csv"
+                onChange={handleFileChange}
+              />
+            </div>
           </div>
 
           {file && (
@@ -177,99 +198,125 @@ function UploadEndSem() {
           <button
             onClick={handleUpload}
             className="upload-btn"
-            disabled={!file || uploading}
+            disabled={!file || uploading || (!coMapping || Object.keys(coMapping || {}).length === 0)}
           >
-            {uploading ? "Uploading..." : "Upload End Semester Marks"}
+            {uploading ? "Uploading..." : "Upload EndSem Marks"}
           </button>
 
         </div>
 
 
-        {/* ===== MARKS TABLE ===== */}
-
+        {/* Professional EndSem Marks Display - Individual Questions */}
         {endSemMarks.length > 0 && (
-
-          <div className="marks-table-container">
-
-            <h3>Uploaded Marks</h3>
-
-            <table className="marks-table">
-
-              <thead>
-
-                <tr>
-
-                <th rowSpan="2">Reg No</th>
-                <th rowSpan="2">Name</th>
-
-                {/* CO Row */}
-
-                {[1,2,3,4,5,6,7,8,9,10].map(q=>(
-                <th key={q}>{coMapping[q]}</th>
-                ))}
-
-                {[11,12,13,14,15,16,17,18,19,20].map(q=>(
-                <th key={q} colSpan="2">{coMapping[q]}</th>
-                ))}
-
-                <th rowSpan="2">Total</th>
-
-                </tr>
-
-
-                <tr>
-
-                {/* Q1–Q10 */}
-
-                {[1,2,3,4,5,6,7,8,9,10].map(q=>(
-                <th key={q}>Q{q}</th>
-                ))}
-
-                {/* Part C */}
-
-                {[11,12,13,14,15,16,17,18,19,20].map(q=>(
-                <React.Fragment key={q}>
-                <th>{q}a</th>
-                <th>{q}b</th>
-                </React.Fragment>
-                ))}
-
-                </tr>
-
+          <div className="students-section">
+            <h3>Students List ({endSemMarks.length} students)</h3>
+            
+            <div 
+              className="students-table-container"
+              ref={(el) => {
+                if (el) {
+                  // Force scroll to start from left
+                  el.scrollLeft = 0;
+                }
+              }}
+            >
+              <table className="students-table">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Reg No</th>
+                    <th>Student Name</th>
+                    <th>Q1</th>
+                    <th>Q2</th>
+                    <th>Q3</th>
+                    <th>Q4</th>
+                    <th>Q5</th>
+                    <th>Q6</th>
+                    <th>Q7</th>
+                    <th>Q8</th>
+                    <th>Q9</th>
+                    <th>Q10</th>
+                    <th>Q11</th>
+                    <th>Q12</th>
+                    <th>Q13</th>
+                    <th>Q14</th>
+                    <th>Q15</th>
+                    <th>Q16</th>
+                    <th>Q17</th>
+                    <th>Q18</th>
+                    <th>Q19</th>
+                    <th>Q20</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
                 </thead>
-
-              <tbody>
-
-                {endSemMarks.map((student) => {
-
-                  const marks = getMarksArray(student);
-
-                  return (
-
-                    <tr key={student._id}>
-
-                      <td>{student.regNo}</td>
-                      <td>{student.name}</td>
-
-                      {marks.map((m, i) => (
-                        <td key={i}>{m}</td>
-                      ))}
-
-                      <td>{student.total}</td>
-
-                    </tr>
-
-                  );
-
-                })}
-
-              </tbody>
-
-            </table>
-
+                
+                <tbody>
+                  {endSemMarks.map((student, index) => {
+                    const marks = getMarksArray(student);
+                    
+                    // Check if student is absent - if total is -1 OR all individual marks are -1
+                    const isAbsent = student.total === -1 || marks.every(mark => mark === -1);
+                    
+                    return (
+                      <tr key={student._id}>
+                        <td>{index + 1}</td>
+                        <td>{student.regNo}</td>
+                        <td>{student.name}</td>
+                        
+                        {/* Exactly 20 question marks Q1-Q20 */}
+                        {marks.map((mark, i) => (
+                          <td key={`q${i+1}`}>
+                            {mark === -1 ? '-' : mark}
+                          </td>
+                        ))}
+                        
+                        {/* Total column - show -1 for absent students */}
+                        <td>
+                          <strong>{isAbsent ? '-' : student.total}</strong>
+                        </td>
+                        
+                        {/* Status column */}
+                        <td>
+                          <span className={`status ${isAbsent ? 'absent' : 'present'}`}>
+                            {isAbsent ? 'Absent' : 'Present'}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-
         )}
+
+        {/* Professional Instructions */}
+        <div className="instructions">
+          <h4>EndSem Excel File Format:</h4>
+          <ul>
+            <li><strong>Part A (Q1-Q5):</strong> 2 marks each (Total: 10 marks)</li>
+            <li><strong>Part B (Q6-Q10):</strong> 6 marks each (Total: 30 marks)</li>
+            <li><strong>Part C (Q11-Q20):</strong> Either/Or questions - 5 pairs of 12 marks each (Total: 60 marks)</li>
+            <li><strong>Maximum Total:</strong> 100 marks</li>
+            <li>For absent students: All marks = -1, Total = -1</li>
+            <li>EndSem CO mapping must exist before upload</li>
+          </ul>
+          
+          <div style={{ marginTop: '1rem', padding: '1rem', background: '#f8f9fa', borderRadius: '5px' }}>
+            <strong>Part C Either/Or Structure:</strong><br/>
+            • Q11/Q12 - 12 marks (choose either Q11 OR Q12)<br/>
+            • Q13/Q14 - 12 marks (choose either Q13 OR Q14)<br/>
+            • Q15/Q16 - 12 marks (choose either Q15 OR Q16)<br/>
+            • Q17/Q18 - 12 marks (choose either Q17 OR Q18)<br/>
+            • Q19/Q20 - 12 marks (choose either Q19 OR Q20)<br/>
+            <br/>
+            <strong>Sample Excel Format:</strong><br/>
+            Reg_No | Student_Name | Q1 | Q2 | Q3 | Q4 | Q5 | Q6 | Q7 | Q8 | Q9 | Q10 | Q11 | Q12 | Q13 | Q14 | Q15 | Q16 | Q17 | Q18 | Q19 | Q20 | Total<br/>
+            22CS001 | Rahul Kumar | 2 | 2 | 2 | 2 | 2 | 6 | 6 | 6 | 6 | 6 | 12 | 0 | 0 | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 98<br/>
+            22CS002 | Sneha Patel (Absent) | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1
+          </div>
+        </div>
 
       </div>
 
