@@ -1,0 +1,31 @@
+Student_ID,Subject_Code,Topic_Name,Difficulty_Rating,Understanding_Rating,Interest_Rating,Time_Spent_Hours,Feedback_Text,Semester,Academic_Year
+ST001,CS2401,Algorithms,2,3,4,11,Good understanding,3,2023-24
+ST002,CS2401,OOP,3,4,5,12,Good understanding,3,2023-24
+ST003,CS2401,DBMS,4,5,1,13,Needs improvement,3,2023-24
+ST004,CS2401,Operating Systems,5,1,2,14,Good understanding,3,2023-24
+ST005,CS2401,Computer Networks,1,2,3,15,Good understanding,3,2023-24
+ST006,CS2401,Data Structures,2,3,4,16,Needs improvement,3,2023-24
+ST007,CS2401,Algorithms,3,4,5,17,Good understanding,3,2023-24
+ST008,CS2401,OOP,4,5,1,18,Good understanding,3,2023-24
+ST009,CS2401,DBMS,5,1,2,19,Needs improvement,3,2023-24
+ST010,CS2401,Operating Systems,1,2,3,20,Good understanding,3,2023-24
+ST011,CS2401,Computer Networks,2,3,4,10,Good understanding,3,2023-24
+ST012,CS2401,Data Structures,3,4,5,11,Needs improvement,3,2023-24
+ST013,CS2401,Algorithms,4,5,1,12,Good understanding,3,2023-24
+ST014,CS2401,OOP,5,1,2,13,Good understanding,3,2023-24
+ST015,CS2401,DBMS,1,2,3,14,Needs improvement,3,2023-24
+ST016,CS2401,Operating Systems,2,3,4,15,Good understanding,3,2023-24
+ST017,CS2401,Computer Networks,3,4,5,16,Good understanding,3,2023-24
+ST018,CS2401,Data Structures,4,5,1,17,Needs improvement,3,2023-24
+ST019,CS2401,Algorithms,5,1,2,18,Good understanding,3,2023-24
+ST020,CS2401,OOP,1,2,3,19,Good understanding,3,2023-24
+ST021,CS2401,DBMS,2,3,4,20,Needs improvement,3,2023-24
+ST022,CS2401,Operating Systems,3,4,5,10,Good understanding,3,2023-24
+ST023,CS2401,Computer Networks,4,5,1,11,Good understanding,3,2023-24
+ST024,CS2401,Data Structures,5,1,2,12,Needs improvement,3,2023-24
+ST025,CS2401,Algorithms,1,2,3,13,Good understanding,3,2023-24
+ST026,CS2401,OOP,2,3,4,14,Good understanding,3,2023-24
+ST027,CS2401,DBMS,3,4,5,15,Needs improvement,3,2023-24
+ST028,CS2401,Operating Systems,4,5,1,16,Good understanding,3,2023-24
+ST029,CS2401,Computer Networks,5,1,2,17,Good understanding,3,2023-24
+ST030,CS2401,Data Structures,1,2,3,18,Needs improvement,3,2023-24

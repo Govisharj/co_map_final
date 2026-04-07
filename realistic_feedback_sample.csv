@@ -1,0 +1,31 @@
+Student_ID,Subject_Code,Topic_Name,Difficulty_Rating,Understanding_Rating,Interest_Rating,Time_Spent_Hours,Feedback_Text,Semester,Academic_Year
+ST001,CS2401,Algorithms,4,2,3,25,Very difficult to understand recursion,3,2023-24
+ST002,CS2401,Algorithms,5,1,2,30,Too complex for beginners,3,2023-24
+ST003,CS2401,Algorithms,4,3,2,22,Need more examples,3,2023-24
+ST004,CS2401,Algorithms,3,3,3,18,Moderate difficulty,3,2023-24
+ST005,CS2401,Algorithms,5,2,1,28,Extremely challenging,3,2023-24
+ST006,CS2401,OOP,2,4,5,12,Love object-oriented concepts,3,2023-24
+ST007,CS2401,OOP,1,5,5,10,Very easy and interesting,3,2023-24
+ST008,CS2401,OOP,2,4,4,14,Good practical examples,3,2023-24
+ST009,CS2401,OOP,3,4,4,16,Well explained concepts,3,2023-24
+ST010,CS2401,OOP,1,5,5,8,Excellent teaching method,3,2023-24
+ST011,CS2401,DBMS,3,3,2,15,Boring but necessary,3,2023-24
+ST012,CS2401,DBMS,4,2,1,20,SQL queries are confusing,3,2023-24
+ST013,CS2401,DBMS,2,4,3,12,Good once you understand,3,2023-24
+ST014,CS2401,DBMS,3,3,2,18,Average difficulty,3,2023-24
+ST015,CS2401,DBMS,4,2,2,22,Need more hands-on practice,3,2023-24
+ST016,CS2401,Operating Systems,5,1,2,35,Extremely difficult concepts,3,2023-24
+ST017,CS2401,Operating Systems,4,2,1,32,Process management is hard,3,2023-24
+ST018,CS2401,Operating Systems,5,1,2,38,Memory management confusing,3,2023-24
+ST019,CS2401,Operating Systems,4,2,3,30,Need better explanations,3,2023-24
+ST020,CS2401,Operating Systems,5,1,1,40,Too theoretical,3,2023-24
+ST021,CS2401,Computer Networks,2,4,4,14,Interesting protocols,3,2023-24
+ST022,CS2401,Computer Networks,3,3,3,16,Moderate complexity,3,2023-24
+ST023,CS2401,Computer Networks,2,4,5,12,Love networking concepts,3,2023-24
+ST024,CS2401,Computer Networks,1,5,4,10,Easy to understand,3,2023-24
+ST025,CS2401,Computer Networks,2,4,4,15,Good practical applications,3,2023-24
+ST026,CS2401,Data Structures,3,4,4,18,Arrays and lists are clear,3,2023-24
+ST027,CS2401,Data Structures,2,4,5,14,Very useful concepts,3,2023-24
+ST028,CS2401,Data Structures,4,3,3,20,Trees are challenging,3,2023-24
+ST029,CS2401,Data Structures,2,5,4,12,Well structured course,3,2023-24
+ST030,CS2401,Data Structures,3,4,4,16,Good foundation building,3,2023-24

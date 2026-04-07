@@ -25,6 +25,7 @@ const regulationQuestionTemplateRoutes = require("./routes/regulationQuestionTem
 const coAttainmentRoutes = require("./routes/coAttainmentRoutes");
 const testRoutes = require("./routes/testRoutes");
 const simpleTestRoutes = require("./routes/simpleTestRoutes");
+const feedbackAnalysisRoutes = require("./routes/feedbackAnalysis");
 
 const app = express();
 
@@ -241,6 +242,8 @@ app.use("/api", testRoutes);
 console.log("✅ Test routes registered");
 app.use("/api", simpleTestRoutes);
 console.log("✅ Simple test routes registered");
+app.use("/api/feedback-analysis", feedbackAnalysisRoutes);
+console.log("✅ Feedback Analysis routes registered");
 
 // Test routes for debugging
 app.get('/test', (req, res) => {

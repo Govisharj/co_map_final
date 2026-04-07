@@ -24,6 +24,7 @@ import DepartmentReports from "./pages/DepartmentReports";
 import AdminSubjects from "./pages/AdminSubjects";
 import AllSubjects from "./pages/AllSubjects";
 import RegulationQuestionTemplates from "./pages/RegulationQuestionTemplates";
+import FeedbackAnalysis from "./pages/FeedbackAnalysis";
 
 // Protected Route Component
 const ProtectedRoute = ({ children, adminOnly = false, staffOnly = false }) => {
@@ -240,6 +241,15 @@ function App() {
           element={
             <ProtectedRoute adminOnly={true}>
               <RegulationQuestionTemplates />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/feedback-analysis"
+          element={
+            <ProtectedRoute adminOnly={true}>
+              <FeedbackAnalysis />
             </ProtectedRoute>
           }
         />

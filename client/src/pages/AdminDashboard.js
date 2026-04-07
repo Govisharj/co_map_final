@@ -94,6 +94,9 @@ function AdminDashboard() {
             <button onClick={() => navigate("/regulation-question-templates")} className="action-btn">
               📝 Question Templates
             </button>
+            <button onClick={() => navigate("/feedback-analysis")} className="action-btn">
+              🤖 Smart Feedback Analysis
+            </button>
           </div>
         </div>
 

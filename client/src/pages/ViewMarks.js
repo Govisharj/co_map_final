@@ -235,19 +235,6 @@ function ViewMarks() {
     }
   };
 
-  const calculateTotal = (studentId) => {
-    const studentAssessments = assessments[studentId] || {};
-    let total = 0;
-    
-    // Add all assessment marks
-    Object.values(studentAssessments).forEach(assessment => {
-      if (assessment.assessmentType !== "Attendance") {
-        total += assessment.marksObtained || 0;
-      }
-    });
-    
-    return total;
-  };
 
   const getAttendance = (studentId) => {
     const studentAssessments = assessments[studentId] || {};
@@ -257,7 +244,7 @@ function ViewMarks() {
 
   const exportToExcel = () => {
     // Create CSV content
-    let csv = "Register No,Name,CAT1,CAT2,SAT,Assignment1,Assignment2,Attendance,EndSem,Total\n";
+    let csv = "Register No,Name,CAT1,CAT2,SAT,Assignment1,Assignment2,Attendance,EndSem\n";
     
     students.forEach(enrollment => {
       const student = enrollment.studentId;
@@ -271,9 +258,8 @@ function ViewMarks() {
       const assignment2 = studentAssessments["Assignment2"]?.marksObtained || 0;
       const attendance = studentAssessments["Attendance"]?.attendancePercentage || 0;
       const endsem = studentAssessments["EndSem"]?.marksObtained || 0;
-      const total = calculateTotal(studentId);
       
-      csv += `${student.regNo},${student.name},${cat1},${cat2},${sat},${assignment1},${assignment2},${attendance},${endsem},${total}\n`;
+      csv += `${student.regNo},${student.name},${cat1},${cat2},${sat},${assignment1},${assignment2},${attendance},${endsem}\n`;
     });
 
     // Download CSV
@@ -372,7 +358,7 @@ function ViewMarks() {
                     {(selectedAssessment === "all" || selectedAssessment === "EndSemLab") && <th>EndSem Lab</th>}
                   </>
                 )}
-                {selectedAssessment === "all" && <th>Total</th>}
+
               </tr>
             </thead>
             <tbody>
@@ -434,9 +420,7 @@ function ViewMarks() {
                           )}
                         </>
                       )}
-                      {selectedAssessment === "all" && (
-                        <td><strong>{calculateTotal(studentId)}</strong></td>
-                      )}
+
                     </tr>
                   );
                 })
